@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css"
+        integrity="sha512-DxV+EoADOkOygM4IR9yXP8Sb2qwgidEmeqAEmDKIOfPRQZOWbXCzLC6vjbZyy0vPisbH2SyW27+ddLVCN+OMzQ=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" />
+    <title>About Us - Global Sphere</title>
+    <style>
+        * {
+            margin: 0%;
+            padding: 0px;
+            box-sizing: border-box;
+        }
+
+        .nav {
+            height: 8vh;
+            width: 100%;
+            background-color: rgb(62, 107, 62);
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+        }
+
+        .nav1 {
+            height: 7vh;
+            width: 65%;
+            color: white;
+            font-size: 20px;
+            align-content: center;
+            display: flex;
+            align-items: center;
+        }
+
+        .nav2 {
+            height: 7vh;
+            width: 15%;
+            color: white;
+            font-size: 25px;
+            align-content: center;
+            align-items: center;
+            text-align: center;
+            display: flex;
+            justify-content: space-around;
+        }
+
+        .navbar {
+            height: 12vh;
+            width: 100%;
+            background-color: white;
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            position: sticky;
+            top: 0%;
+            z-index: 1000;
+        }
+
+        .bar1 {
+            height: 12vh;
+            width: 20%;
+            background-image: url(greensphere.png);
+            background-repeat: no-repeat;
+            background-size: 55%;
+            background-position: center;
+        }
+
+        .bar2 {
+            height: 11vh;
+            width: 60%;
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+        }
+
+        .hamburger {
+            display: none;
+            font-size: 28px;
+            background: none;
+            border: none;
+            color: #125037;
+            cursor: pointer;
+            padding: 10px;
+        }
+
+        #nav {
+            height: 6vh;
+            width: 140px;
+            border: none;
+            font-family: sans-serif;
+            font-size: 1rem;
+            color: black;
+            padding: 10px;
+        }
+
+        #nav:hover {
+            height: 6vh;
+            background-color: #125037;
+            color: white;
+            border-radius: 10px;
+            font-family: sans-serif;
+            font-size: 1rem;
+            box-shadow: 2px 2px 10px 2px black;
+        }
+
+        .headerimg {
+            height: 20vh;
+            width: 100%;
+            color: #125037;
+            background-color: rgb(238, 236, 236);
+            display: flex;
+            padding: 30px;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            background: rgb(255, 255, 255);
+        }
+
+        section {
+            padding: 60px 20px;
+            text-align: center;
+        }
+
+        h2 {
+            margin-bottom: 20px;
+        }
+
+        /* About Section */
+        .about {
+            height: 80vh;
+            color: white;
+            background-color: #eee;
+            background-image: url(young-planting-737x415-560x385.jpg);
+            background-repeat: no-repeat;
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .about p {
+            max-width: 700px;
+            margin: auto;
+            color: rgb(255, 193, 7);
+            font-size: 20px;
+            text-shadow: 2px 2px 4px black;
+        }
+
+        /* Counter */
+        .counter {
+            height: 35vh;
+            display: flex;
+            justify-content: space-evenly;
+            align-items: center;
+            gap: 50px;
+            background: #14aa1b;
+            background-image: url(leave.webp);
+            background-size: cover;
+            background-repeat: no-repeat;
+            background-position: center;
+            color: #fff;
+        }
+
+        .counter div {
+            font-size: 30px;
+            text-shadow: 2px 2px 4px black;
+        }
+
+        /* Team Slider */
+        .team {
+            background: #fff;
+            overflow: hidden;
+        }
+
+        .slider {
+            display: flex;
+            transition: 0.5s;
+        }
+
+        .member {
+            min-width: 300px;
+            margin: 10px;
+            background: #eee;
+            padding: 20px;
+            border-radius: 10px;
+        }
+
+        .member img {
+            width: 100%;
+            border-radius: 10px;
+        }
+
+        .aa {
+            height: 20vh;
+            width: 100%;
+        }
+
+        /* News Slider */
+        .news {
+            background: #f9f9f9;
+            overflow: hidden;
+        }
+
+        .news-slider {
+            display: flex;
+            transition: 0.5s;
+        }
+
+        .news-card {
+            min-width: 300px;
+            margin: 10px;
+            background: #fff;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 2px 2px 5px gray;
+        }
+
+        button {
+            padding: 10px 20px;
+            margin: 10px;
+            border: none;
+            background: #0a3d62;
+            color: #fff;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+
+        button:hover {
+            background: #125037;
+        }
+
+        .footer {
+            background: #0b3323;
+            color: white;
+            padding: 40px;
+            font-family: Arial;
+            border-top: 2px solid rgb(0, 0, 0);
+        }
+
+        .footer-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        .footer-container div {
+            flex: 1;
+            min-width: 220px;
+            margin: 20px;
+        }
+
+        .footer h2 {
+            color: #95d5b2;
+        }
+
+        .footer h3 {
+            margin-bottom: 10px;
+        }
+
+        .footer-links ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .footer-links li {
+            margin: 8px 0;
+        }
+
+        .footer-links a {
+            color: white;
+            text-decoration: none;
+        }
+
+        .footer-links a:hover {
+            color: #95d5b2;
+        }
+
+        .footer-newsletter input {
+            padding: 10px;
+            width: 70%;
+            border: none;
+            border-radius: 4px;
+        }
+
+        .footer-newsletter button {
+            padding: 10px 15px;
+            background: #2d6a4f;
+            border: none;
+            color: white;
+            cursor: pointer;
+            border-radius: 4px;
+        }
+
+        .footer-newsletter button:hover {
+            background: #40916c;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255, 255, 255, 0.2);
+            margin-top: 30px;
+            padding-top: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .social-icons a {
+            margin: 0 8px;
+            font-size: 20px;
+            text-decoration: none;
+            color: white;
+        }
+
+        .social-icons a:hover {
+            color: #95d5b2;
+        }
+
+        /* MOBILE RESPONSIVE - DESKTOP SAME RAHEGA */
+        @media only screen and (max-width: 768px) {
+            .nav1 { font-size: 14px; width: auto; }
+            .nav1 p { display: none; }
+            .nav2 { width: auto; gap: 15px; }
+
+            .hamburger { display: block; }
+
+            .bar2 {
+                position: fixed;
+                top: 12vh;
+                left: -100%;
+                width: 100%;
+                height: 88vh;
+                background: white;
+                flex-direction: column;
+                justify-content: flex-start;
+                padding-top: 30px;
+                transition: 0.4s ease;
+                box-shadow: 2px 0 15px rgba(0,0,0,0.2);
+                z-index: 999;
+            }
+
+            .bar2.active { left: 0; }
+            .bar2 a { width: 90%; margin: 5px 0; }
+            #nav { width: 100%; height: 50px; }
+
+            .headerimg {
+                flex-direction: column;
+                height: auto;
+                padding: 20px;
+                text-align: center;
+                gap: 10px;
+            }
+
+            .about {
+                height: auto;
+                padding: 60px 20px;
+            }
+
+            .about p {
+                font-size: 16px;
+                padding: 0 10px;
+            }
+
+            .counter {
+                flex-direction: column;
+                height: auto;
+                padding: 40px 20px;
+                gap: 30px;
+            }
+
+            .counter div {
+                font-size: 24px;
+            }
+
+            .aa {
+                height: 10vh;
+            }
+
+            .member, .news-card {
+                min-width: 280px;
+            }
+
+            .footer-bottom {
+                flex-direction: column;
+                text-align: center;
+                gap: 15px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="nav">
+        <div class="nav1">
+            <i class="fa-solid fa-phone"></i> &nbsp;&nbsp;
+            <p>(+91) 9676478756</p> &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+            <i class="fa-solid fa-envelope"></i>&nbsp;&nbsp;&nbsp;
+            <p>infosolor@gmail.com</p>
+        </div>
+        <div class="nav2">
+            <i class="fa-brands fa-instagram"></i>
+            <i class="fa-brands fa-facebook"></i>
+            <i class="fa-brands fa-snapchat"></i>
+            <i class="fa-brands fa-google"></i>
+        </div>
+    </div>
+    <div class="navbar">
+        <div class="bar1"><img src="" alt=""></div>
+        <button class="hamburger" id="hamburger"><i class="fa-solid fa-bars"></i></button>
+        <div class="bar2" id="bar2">
+            <a href="natureweb.html"><select name="" id="nav">
+                    <option value="">HOME</option>
+                </select></a>
+            <a href="natureservices.html"><select name="" id="nav">
+                    <option value="">SERVICES</option>
+                </select></a>
+            <a href="natureaboutus.html">
+                <select name="" id="nav">
+                    <option value="">ABOUT US</option>
+                </select></a>
+            <a href="naturecontacts.html">
+                <select name="" id="nav">
+                    <option value="">CONTACTS</option>
+                </select></a>
+            <a href="">
+                <select name="" id="nav">
+                    <option value="">INFO</option>
+                </select></a>
+        </div>
+    </div>
+    <div class="headerimg">
+        <h1>ABOUT US</h1>
+        <p>HOME >> About Us</p>
+    </div>
+    <div class="aa"></div>
+    <!-- About Section -->
+    <section class="about">
+        <h1>About Global Sphere</h1> <br>
+        <p>Global Sphere is dedicated to protecting nature and building a sustainable future. We work across the globe
+            to conserve wildlife, restore ecosystems, and support communities. Our mission is to create awareness and
+            inspire action for a greener planet. Global Sphere is dedicated to protecting nature and building a
+            sustainable future. We work across the globe to conserve wildlife, restore ecosystems, and support
+            communities. Our mission is to create awareness and inspire action for a greener planet.</p>
+    </section>
+    <div class="aa"></div>
+    <!-- Counter Section -->
+    <section class="counter">
+        <div>
+            <i class="fa-solid fa-envelope"></i> <br>
+            <span id="donation">0</span><br>Donations
+        </div>
+        <div>
+            <i class="fa-solid fa-globe"></i> <br>
+            <span id="success">0</span><br>Projects Success
+        </div>
+        <div>
+            <i class="fa-solid fa-users"></i> <br>
+            <span id="volunteer">0</span><br>Volunteers
+        </div>
+    </section>
+    <div class="aa"></div>
+    <!-- Team Section -->
+    <section class="team">
+        <h2>Our Team</h2>
+        <div class="slider" id="teamSlider">
+            <div class="member"><img src="https://i.pravatar.cc/150?img=12">
+                <h3>John Doe</h3>
+                <p>Founder</p>
+            </div>
+            <div class="member"> <img src="https://i.pravatar.cc/150?img=13">
+                <h3>Jane Smith</h3>
+                <p>Coordinator</p>
+            </div>
+            <div class="member"> <img src="https://i.pravatar.cc/150?img=14">
+                <h3>Mike Lee</h3>
+                <p>Volunteer Head</p>
+            </div>
+            <div class="member"><img src="https://i.pravatar.cc/150?img=15">
+                <h3>Mukesh Chacha</h3>
+                <p>Head</p>
+            </div>
+            <div class="member"> <img src="https://i.pravatar.cc/150?img=16">
+                <h3>James Kriti</h3>
+                <p>Team Head</p>
+            </div>
+        </div>
+        <button onclick="moveTeam(-1)">Prev</button>
+        <button onclick="moveTeam(1)">Next</button>
+    </section>
+
+    <!-- News Section -->
+    <section class="news">
+        <h2>Latest News</h2>
+        <div class="news-slider" id="newsSlider">
+            <div class="news-card">
+                <h3>Tree Plantation</h3>
+                <p>We planted 10,000 trees globally.</p>
+            </div>
+            <div class="news-card">
+                <h3>Ocean Cleanup</h3>
+                <p>Major success in cleaning oceans.</p>
+            </div>
+            <div class="news-card">
+                <h3>Wildlife Protection</h3>
+                <p>Saved endangered species.</p>
+            </div>
+            <div class="news-card">
+                <h3>Tree Plantation</h3>
+                <p>We planted 10,000 trees globally.</p>
+            </div>
+            <div class="news-card">
+                <h3>Ocean Cleanup</h3>
+                <p>Major success in cleaning oceans.</p>
+            </div>
+            <div class="news-card">
+                <h3>Wildlife Protection</h3>
+                <p>Saved endangered species.</p>
+            </div>
+        </div>
+        <button onclick="moveNews(-1)">Prev</button>
+        <button onclick="moveNews(1)">Next</button>
+    </section>
+
+    <script>
+        // Counter Animation
+        function counter(id, start, end, duration) {
+            let obj = document.getElementById(id);
+            let current = start;
+            let increment = end / (duration / 10);
+            let timer = setInterval(() => {
+                current += increment;
+                obj.textContent = Math.floor(current);
+                if (current >= end) { obj.textContent = end; clearInterval(timer); }
+            }, 10);
+        }
+
+        counter("donation", 0, 50000, 2000);
+        counter("success", 0, 120, 2000);
+        counter("volunteer", 0, 3000, 2000);
+
+        // Team Slider
+        let teamIndex = 0;
+        function moveTeam(dir) {
+            const slider = document.getElementById("teamSlider");
+            const total = slider.children.length;
+            teamIndex = (teamIndex + dir + total) % total;
+            slider.style.transform = `translateX(-${teamIndex * 320}px)`;
+        }
+
+        // News Slider
+        let newsIndex = 0;
+        function moveNews(dir) {
+            const slider = document.getElementById("newsSlider");
+            const total = slider.children.length;
+            newsIndex = (newsIndex + dir + total) % total;
+            slider.style.transform = `translateX(-${newsIndex * 320}px)`;
+        }
+    </script>
+
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-about">
+                <h2>Nature World</h2>
+                <p>
+                    Nature World is dedicated to protecting our planet, promoting sustainability,
+                    and inspiring people to explore the beauty of nature.
+                </p>
+            </div>
+            <div class="footer-links">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="#">Home</a></li>
+                    <li><a href="#">About</a></li>
+                    <li><a href="#">Gallery</a></li>
+                    <li><a href="#">Team</a></li>
+                    <li><a href="#">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-contact">
+                <h3>Contact</h3>
+                <p>Email: info@natureworld.com</p>
+                <p>Phone: +91 98765 43210</p>
+                <p>Location: India</p>
+            </div>
+            <div class="footer-newsletter">
+                <h3>Subscribe</h3>
+                <p>Get nature updates and eco tips.</p>
+                <input type="email" placeholder="Enter your email" id="email"> <br> <br><br>
+                <button onclick="subscribe()">Subscribe</button>
+                <p id="message"></p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© <span id="year"></span> Nature World. All rights reserved.</p>
+            <div class="social-icons">
+                <a href="#">🌿</a>
+                <a href="#">🌍</a>
+                <a href="#">🐦</a>
+                <a href="#">📷</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Hamburger Menu
+        const hamburger = document.getElementById('hamburger');
+        const bar2 = document.getElementById('bar2');
+        hamburger.addEventListener('click', () => {
+            bar2.classList.toggle('active');
+            hamburger.innerHTML = bar2.classList.contains('active')? '<i class="fa-solid fa-xmark"></i>' : '<i class="fa-solid fa-bars"></i>';
+        });
+
+        // dynamic year
+        document.getElementById("year").textContent = new Date().getFullYear();
+
+        function subscribe() {
+            let email = document.getElementById("email").value;
+            let message = document.getElementById("message");
+            if (email === "") {
+                message.innerHTML = "Please enter your email";
+                message.style.color = "yellow";
+            } else {
+                message.innerHTML = "Thank you for subscribing!";
+                message.style.color = "lightgreen";
+                document.getElementById("email").value = "";
+            }
+        }
+    </script>
+</body>
+
+</html>

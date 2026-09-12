@@ -1,0 +1,1159 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css"
+    integrity="sha512-DxV+EoADOkOygM4IR9yXP8Sb2qwgidEmeqAEmDKIOfPRQZOWbXCzLC6vjbZyy0vPisbH2SyW27+ddLVCN+OMzQ=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" />
+    <title>Greensphere.in</title>
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial;
+            background: #f5f5f5;
+            overflow-x: hidden;
+        }
+
+       .slider {
+            width: 100%;
+            margin: auto;
+            overflow: hidden;
+            position: relative;
+            cursor: grab;
+        }
+
+       .slides {
+            display: flex;
+            transition: transform 0.5s ease;
+        }
+
+       .slide {
+            min-width: 100%;
+            position: relative;
+        }
+
+       .slide img {
+            width: 100%;
+            height: 100vh;
+            display: block;
+            object-fit: cover;
+            filter: brightness(70%);
+        }
+
+       .text {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            text-align: center;
+            color: white;
+            width: 90%;
+            max-width: 700px;
+            font-size: 30px;
+            font-weight: bold;
+            line-height: 50px;
+            padding: 10px 20px;
+            border-radius: 5px;
+        }
+
+       .text h1 {
+            font-size: clamp(28px, 4vw, 50px);
+            margin-bottom: 20px;
+        }
+
+       .text h4 {
+            font-size: clamp(16px, 2vw, 25px)!important;
+            font-weight: 400!important;
+            text-shadow: none!important;
+            line-height: 1.5!important;
+            margin-bottom: 30px;
+        }
+
+       .text button {
+            height: 70px;
+            width: 220px;
+            font-size: 20px;
+            font-weight: 600;
+            color: white;
+            background-color: rgb(0, 167, 0);
+            border-radius: 20px;
+            box-shadow: 2px 2px 5px 2px rgb(0, 0, 0);
+            border: none;
+            cursor: pointer;
+        }
+
+       .nav {
+            height: 8vh;
+            width: 100%;
+            background-color: rgb(62, 107, 62);
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            padding: 0 20px;
+        }
+
+       .nav1 {
+            height: 7vh;
+            width: 65%;
+            color: white;
+            font-size: 20px;
+            align-content: center;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+       .nav2 {
+            height: 7vh;
+            width: 15%;
+            color: white;
+            font-size: 25px;
+            align-content: center;
+            align-items: center;
+            text-align: center;
+            display: flex;
+            justify-content: space-around;
+        }
+
+       .navbar {
+            height: 12vh;
+            width: 100%;
+            background-color: white;
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+       .bar1 {
+            height: 12vh;
+            width: 20%;
+            background-image: url(greensphere.png);
+            background-repeat: no-repeat;
+            background-size: contain;
+            background-position: center;
+        }
+
+       .bar2 {
+            height: 11vh;
+            width: 60%;
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+        }
+
+        #nav {
+            height: 6vh;
+            width: 130px;
+            padding: 10px;
+            border: none;
+            font-family: sans-serif;
+            font-size: 1rem;
+            color: black;
+            background: transparent;
+            cursor: pointer;
+            transition: 0.3s;
+            border-radius: 10px;
+        }
+
+        #nav:hover {
+            background-color: #125037;
+            color: white;
+            box-shadow: 2px 2px 10px 2px rgba(0,0,0,0.2);
+        }
+
+       .hamburger {
+            display: none;
+            font-size: 28px;
+            background: none;
+            border: none;
+            color: #125037;
+            cursor: pointer;
+            padding: 3px;
+        }
+
+       .header {
+            height: 100vh;
+            width: 100%;
+            background-image: url(plant-growing-from-soil_23-2151729575.avif);
+            background-position: center;
+            background-attachment: fixed;
+            background-repeat: no-repeat;
+            background-size: cover;
+            font-family: Arial, Helvetica, sans-serif;
+            font-size: 40px;
+            font-weight: 700;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            text-shadow: 2px 2px 5px red;
+        }
+
+       .head {
+            min-height: 80vh;
+            width: 100%;
+            padding: 50px 0;
+            display: flex;
+            justify-content: space-evenly;
+            align-items: center;
+        }
+
+       .one,.two,.three,.four {
+            height: 70vh;
+            width: 20%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: 30px;
+        }
+
+       .aa,.cc,.dd,.ee {
+            height: 100px;
+            width: 100px;
+            background-repeat: no-repeat;
+            background-size: contain;
+            background-position: center;
+        }
+
+       .aa { background-image: url(ecology.png); }
+       .cc { background-image: url(recycling.png); }
+       .dd { background-image: url(water.png); }
+       .ee { background-image: url(secure.png); }
+
+       .bb {
+            width: 90%;
+            text-align: center;
+            color: black;
+            font-family: sans-serif;
+        }
+
+       .bb h1 {
+            font-size: 28px;
+            margin-bottom: 15px;
+        }
+
+       .bb h4 {
+            font-size: 16px;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        button {
+            height: 7vh;
+            width: 70px;
+            border-radius: 10px;
+            border: none;
+            font-family: sans-serif;
+            font-size: 1rem;
+            color: rgb(252, 234, 234);
+            background-color: rgb(9, 192, 9);
+            box-shadow: 2px 2px 5px 2px rgb(1, 75, 1);
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+       .box:hover {
+            background-color: black;
+            color: aliceblue;
+            box-shadow: 2px 2px 5px 2px rgb(1, 78, 1);
+        }
+
+       .facts {
+            min-height: 80vh;
+            width: 100%;
+            background-color: rgb(18, 185, 18);
+            background-image: url(leave.webp);
+            background-repeat: no-repeat;
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: 50px;
+            padding: 50px 20px;
+        }
+
+       .fact1 {
+            color: aliceblue;
+            text-align: center;
+            font-size: 20px;
+        }
+
+       .fact2 {
+            width: 100%;
+            display: flex;
+            justify-content: space-evenly;
+            align-items: center;
+        }
+
+       .fa {
+            height: 30vh;
+            width: 20%;
+            color: white;
+            font-size: 50px;
+            font-family: sans-serif;
+            text-transform: uppercase;
+            text-align: center;
+        }
+
+       .fa p {
+            font-size: 1rem;
+        }
+
+       .offer {
+            min-height: 100vh;
+            width: 100%;
+            display: flex;
+            justify-content: space-evenly;
+            align-items: center;
+            padding: 50px 0;
+        }
+
+       .off1 {
+            height: 95vh;
+            width: 40%;
+            background-image: url(earth-in-hand-507x573.png);
+            background-repeat: no-repeat;
+            background-size: contain;
+            background-position: center;
+        }
+
+       .off2 {
+            height: 95vh;
+            width: 50%;
+            font-family: sans-serif;
+            padding: 50px;
+            overflow-y: auto;
+        }
+
+       .off2>i {
+            height: 70px;
+            width: 70px;
+            font-size: 40px;
+            background-color: rgb(4, 146, 46);
+            border-radius: 50%;
+            color: aliceblue;
+            text-align: center;
+            align-items: center;
+            display: flex;
+            justify-content: center;
+            margin: 20px 0 10px;
+        }
+
+       .container {
+            min-height: 80vh;
+            width: 100%;
+            background-color: rgb(1, 19, 1);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 60px 0;
+        }
+
+       .content {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: white;
+        }
+
+       .sliders {
+            width: 80%;
+            margin: auto;
+            overflow: hidden;
+            color: white;
+            text-align: center;
+            font-family: sans-serif;
+        }
+
+       .slid-track {
+            display: flex;
+            animation: scroll 10s linear infinite;
+        }
+
+       .slid {
+            min-width: 400px;
+            margin: 20px;
+            position: relative;
+        }
+
+       .slid img {
+            height: 30vh;
+            width: 100%;
+            border-radius: 10px;
+            object-fit: cover;
+        }
+
+       .slid p {
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: white;
+            background: rgba(0, 0, 0, 0.5);
+            padding: 5px 10px;
+            border-radius: 5px;
+        }
+
+        @keyframes scroll {
+            from { transform: translateX(0); }
+            to { transform: translateX(-50%); }
+        }
+
+       .funding {
+            min-height: 120vh;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-evenly;
+            align-items: center;
+            padding: 60px 0;
+        }
+
+       .fund1 {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+       .fund2 {
+            width: 99%;
+            display: flex;
+            justify-content: space-evenly;
+            align-items: stretch;
+        }
+
+       .animal1,.animal2,.animal3 {
+            width: 30%;
+            background-color: white;
+            box-shadow: 2px 2px 10px 2px rgba(0,0,0,0.2);
+            border-radius: 10px;
+            overflow: hidden;
+            transition: 0.3s;
+        }
+
+       .ani:hover {
+            box-shadow: 5px 5px 15px 5px rgba(0,0,0,0.3);
+        }
+
+       .ani>img {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            border-bottom: 3px solid rgb(107, 107, 107);
+        }
+
+       .ani>h1,.ani>p {
+            padding: 15px 20px;
+        }
+
+       .ani>a>button,.ani>button {
+            height: 60px;
+            width: calc(100% - 40px);
+            margin: 0 20px 20px;
+            font-size: 20px;
+            font-weight: 700;
+            color: darkgreen;
+            background-color: rgb(255, 255, 255);
+            border: 2px solid darkgreen;
+            box-shadow: 2px 2px 5px 2px rgba(0,0,0,0.2);
+        }
+
+       .ani>a>button:hover {
+            color: rgb(238, 255, 238);
+            background-color: rgb(38, 168, 11);
+            border: none;
+        }
+
+       .team {
+            min-height: 80vh;
+            width: 100%;
+            background-color: rgb(213, 221, 213);
+            padding: 60px 0;
+        }
+
+       .title {
+            padding: 20px 0;
+            margin: 40px 0;
+            color: #000000;
+            text-align: center;
+            font-size: 36px;
+        }
+
+       .rr {
+            width: 80%;
+            margin: auto;
+            overflow: hidden;
+        }
+
+       .ss {
+            display: flex;
+            transition: transform 0.5s ease;
+        }
+
+       .ds {
+            min-width: 340px;
+            height: 65vh;
+            margin: 20px;
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+
+       .ds img {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            margin-bottom: 10px;
+            object-fit: cover;
+        }
+
+       .ds h3 {
+            margin: 5px;
+            color: #2c6e49;
+        }
+
+       .ds h4 {
+            margin: 5px;
+            color: #555;
+            font-size: 14px;
+        }
+
+       .ds p {
+            font-size: 16px;
+            color: #000000;
+            line-height: 1.5;
+        }
+
+       .footer {
+            background: #0b3323;
+            color: white;
+            padding: 40px 20px;
+            font-family: Arial;
+        }
+
+       .footer-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            max-width: 1200px;
+            margin: auto;
+            gap: 30px;
+        }
+
+       .footer-container div {
+            flex: 1;
+            min-width: 220px;
+        }
+
+       .footer h2 { color: #95d5b2; margin-bottom: 15px; }
+       .footer h3 { margin-bottom: 15px; }
+
+       .footer-links ul {
+            list-style: none;
+            padding: 0;
+        }
+
+       .footer-links li { margin: 8px 0; }
+
+       .footer-links a {
+            color: white;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+       .footer-links a:hover { color: #95d5b2; }
+
+       .footer-newsletter input {
+            padding: 12px;
+            width: 100%;
+            border: none;
+            border-radius: 4px;
+            margin-bottom: 10px;
+        }
+
+       .footer-newsletter button {
+            width: 100%;
+            padding: 12px;
+            background: #2d6a4f;
+            border: none;
+            color: white;
+            cursor: pointer;
+            border-radius: 4px;
+        }
+
+       .footer-newsletter button:hover { background: #40916c; }
+
+       .footer-bottom {
+            border-top: 1px solid rgba(255, 255, 255, 0.2);
+            margin-top: 30px;
+            padding-top: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+       .social-icons a {
+            margin: 0 8px;
+            font-size: 20px;
+            text-decoration: none;
+            color: white;
+            transition: 0.3s;
+        }
+
+       .social-icons a:hover { color: #95d5b2; }
+
+        /* TABLET VIEW */
+        @media only screen and (max-width: 1024px) {
+           .bar2 { width: 70%; }
+            #nav { width: 110px; font-size: 14px; }
+
+           .head { flex-wrap: wrap; gap: 30px; }
+           .one,.two,.three,.four { width: 45%; height: auto; }
+
+           .fact2 { flex-wrap: wrap; }
+           .fa { width: 45%; margin-bottom: 30px; }
+
+           .fund2 { flex-wrap: wrap; }
+           .animal1,.animal2,.animal3 { width: 45%; margin-bottom: 30px; }
+        }
+
+        /* MOBILE VIEW */
+        @media only screen and (max-width: 768px) {
+           .nav1 p { display: none; }
+           .nav1 { width: auto; gap: 15px; }
+           .nav2 { width: auto; gap: 15px; }
+
+           .hamburger { display: block; }
+
+           .bar2 {
+                position: fixed;
+                top: 12vh;
+                left: -100%;
+                width: 100%;
+                height: 88vh;
+                background: white;
+                flex-direction: column;
+                justify-content: flex-start;
+                padding-top: 30px;
+                transition: 0.4s ease;
+                box-shadow: 2px 0 15px rgba(0,0,0,0.2);
+                z-index: 999;
+            }
+
+           .bar2.active { left: 0; }
+           .bar2 a { width: 90%; margin: 5px 0; }
+            #nav { width: 100%; height: 50px; }
+
+           .slide img { height: 60vh; }
+
+           .head {
+                flex-direction: column;
+                padding: 30px 20px;
+            }
+
+           .one,.two,.three,.four {
+                width: 100%;
+                height: auto;
+                margin-bottom: 40px;
+            }
+
+           .facts { padding: 40px 20px; }
+           .fact2 { flex-direction: column; }
+           .fa { width: 100%; height: auto; margin-bottom: 30px; }
+
+           .offer {
+                flex-direction: column;
+                padding: 30px 20px;
+            }
+
+           .off1,.off2 {
+                width: 100%;
+                height: auto;
+            }
+
+           .off1 { min-height: 300px; margin-bottom: 30px; }
+
+           .slid { min-width: 280px; }
+
+           .fund2 {
+                flex-direction: column;
+                align-items: center;
+                padding: 0 20px;
+            }
+
+           .animal1,.animal2,.animal3 {
+                width: 100%;
+                margin-bottom: 30px;
+            }
+
+           .ds { min-width: 375px; }
+
+           .footer-bottom {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+
+        @media only screen and (max-width: 480px) {
+           .bar1 { width: 40%; }
+           .text button { width: 180px; height: 55px; font-size: 16px; }
+           .slid { min-width: 250px; }
+           .ds { min-width: 260px; }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="nav">
+        <div class="nav1">
+            <i class="fa-solid fa-phone"></i>
+            <p>(+91) 9676478756</p>
+            <i class="fa-solid fa-envelope"></i>
+            <p>infosolor@gmail.com</p>
+        </div>
+        <div class="nav2">
+            <i class="fa-brands fa-instagram"></i>
+            <i class="fa-brands fa-facebook"></i>
+            <i class="fa-brands fa-snapchat"></i>
+            <i class="fa-brands fa-google"></i>
+        </div>
+    </div>
+
+    <div class="navbar">
+        <div class="bar1"></div>
+        <button class="hamburger" id="hamburger"><i class="fa-solid fa-bars"></i></button>
+        <div class="bar2" id="bar2">
+            <a href="#"><select name="" id="nav"><option value="">HOME</option></select></a>
+            <a href="natureservices.html"><select name="" id="nav"><option value="">SERVICES</option></select></a>
+            <a href="natureaboutus.html"><select name="" id="nav"><option value="">ABOUT US</option></select></a>
+            <a href="naturecontacts.html"><select name="" id="nav"><option value="">CONTACTS</option></select></a>
+            <a href="#"><select name="" id="nav"><option value="">INFO</option></select></a>
+        </div>
+    </div>
+
+    <div class="slider">
+        <div class="slides">
+            <div class="slide">
+                <img src="plant-growing-from-soil_23-2151729575.avif">
+                <div class="text">
+                    <h1 class="animate__animated animate__bounceInRight">NATURE's SHIELD</h1>
+                    <h4 class="animate__animated animate__bounceInLeft">pranin a velit aliquam vitae malesuada rutrum. Aenean ullamcorper placerat porttitor velit aliquam vitae. Aliquam a augue.</h4>
+                    <button class="box animate__animated animate__backInUp">DONATE NOW</button>
+                </div>
+            </div>
+            <div class="slide">
+                <img src="plantgrowing1.webp">
+                <div class="text">
+                    <h1 class="animate__animated animate__bounceInRight">Green Guardians</h1>
+                    <h4 class="animate__animated animate__bounceInLeft">pranin a velit aliquam vitae malesuada rutrum. Aenean ullamcorper placerat porttitor velit aliquam vitae. Aliquam a augue.</h4>
+                    <button class="box animate__animated animate__backInUp">DONATE NOW</button>
+                </div>
+            </div>
+            <div class="slide">
+                <img src="plantgrowing2.jpg">
+                <div class="text">
+                    <h1 class="animate__animated animate__bounceInRight">Donate & Help</h1>
+                    <h4 class="animate__animated animate__bounceInLeft">pranin a velit aliquam vitae malesuada rutrum. Aenean ullamcorper placerat porttitor velit aliquam vitae. Aliquam a augue.</h4>
+                    <button class="box animate__animated animate__backInUp">DONATE NOW</button>
+                </div>
+            </div>
+            <div class="slide">
+                <img src="plantgrowing4.jpg">
+                <div class="text">
+                    <h1 class="animate__animated animate__bounceInRight">Green Nature</h1>
+                    <h4 class="animate__animated animate__bounceInLeft">pranin a velit aliquam vitae malesuada rutrum. Aenean ullamcorper placerat porttitor velit aliquam vitae. Aliquam a augue.</h4>
+                    <button class="box animate__animated animate__backInUp">DONATE NOW</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Hamburger Menu
+        const hamburger = document.getElementById('hamburger');
+        const bar2 = document.getElementById('bar2');
+        hamburger.addEventListener('click', () => {
+            bar2.classList.toggle('active');
+            hamburger.innerHTML = bar2.classList.contains('active')? '<i class="fa-solid fa-xmark"></i>' : '<i class="fa-solid fa-bars"></i>';
+        });
+
+        // Image Slider - Side by Side
+        const slides = document.querySelector(".slides");
+        const slide = document.querySelectorAll(".slide");
+        let index = 0;
+        let isDragging = false;
+        let startX = 0;
+
+        function autoSlide() {
+            index++;
+            if (index >= slide.length) index = 0;
+            slides.style.transform = `translateX(-${index * 100}%)`;
+        }
+
+        let slideInterval = setInterval(autoSlide, 4000);
+
+        slides.addEventListener("mousedown", (e) => {
+            isDragging = true;
+            startX = e.pageX;
+            clearInterval(slideInterval);
+        });
+
+        slides.addEventListener("mouseup", (e) => {
+            if (!isDragging) return;
+            isDragging = false;
+            let move = e.pageX - startX;
+            if (move > 50 && index > 0) index--;
+            if (move < -50 && index < slide.length - 1) index++;
+            slides.style.transform = `translateX(-${index * 100}%)`;
+            slideInterval = setInterval(autoSlide, 4000);
+        });
+
+        slides.addEventListener("mouseleave", () => {
+            if(isDragging) {
+                isDragging = false;
+                slideInterval = setInterval(autoSlide, 4000);
+            }
+        });
+
+        // Touch support
+        slides.addEventListener("touchstart", (e) => {
+            isDragging = true;
+            startX = e.touches[0].pageX;
+            clearInterval(slideInterval);
+        });
+
+        slides.addEventListener("touchend", (e) => {
+            if (!isDragging) return;
+            isDragging = false;
+            let move = e.changedTouches[0].pageX - startX;
+            if (move > 50 && index > 0) index--;
+            if (move < -50 && index < slide.length - 1) index++;
+            slides.style.transform = `translateX(-${index * 100}%)`;
+            slideInterval = setInterval(autoSlide, 4000);
+        });
+    </script>
+
+    <div class="head">
+        <div class="one">
+            <div class="aa"></div>
+            <div class="bb">
+                <h1>Eco System</h1>
+                <h4>Lorem ipsum dolor, sit amet consectetur adipisicing elit. Est, similique nihil inventore dolorem libero ipsam!</h4>
+                <button class="box">READ MORE</button>
+            </div>
+        </div>
+        <div class="two">
+            <div class="cc"></div>
+            <div class="bb">
+                <h1>Recycling</h1>
+                <h4>Lorem ipsum dolor sit amet consectetur est amet excepturi atque voluptate aperiam, modi magnam animi quidem?</h4>
+                <button class="box">READ MORE</button>
+            </div>
+        </div>
+        <div class="three">
+            <div class="dd"></div>
+            <div class="bb">
+                <h1>Save Water</h1>
+                <h4>Lorem ipsum dolor sit amet consectetur est amet excepturi atque voluptate aperiam, modi magnam animi quidem?</h4>
+                <button class="box">READ MORE</button>
+            </div>
+        </div>
+        <div class="four">
+            <div class="ee"></div>
+            <div class="bb">
+                <h1>Save Forest</h1>
+                <h4>Lorem ipsum dolor sit amet consectetur est amet excepturi atque voluptate aperiam, modi magnam animi quidem?</h4>
+                <button class="box">READ MORE</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="facts">
+        <div class="fact1">
+            <h1>SOME INTERESTING FACTS</h1>
+        </div>
+        <div class="fact2">
+            <div class="fa"><i class="fa-solid fa-globe"></i><h4>12</h4><p>GLOBALISATION WORK</p></div>
+            <div class="fa"><i class="fa-solid fa-users"></i><h4>382</h4><p>HAPPY DONATORS</p></div>
+            <div class="fa"><i class="fa-solid fa-paper-plane"></i><h4>127</h4><p>SUCCESS MISSION</p></div>
+            <div class="fa"><i class="fa-solid fa-person"></i><h4>508</h4><p>VOLUNTEER REACHED</p></div>
+        </div>
+    </div>
+
+    <div class="offer">
+        <div class="off1"></div>
+        <div class="off2">
+            <h1>WHAT WE OFFER</h1>
+            <p>Lorem, ipsum dolor sit amet consectetur adipisicing elit. Aut accusamus in labore unde quidem eveniet velit fugiat accusantium, ea magnam voluptate suscipit officiis, harum, fuga earum cumque quos deleniti vel!</p>
+            <i class="fa-solid fa-globe"></i>
+            <h2>Ecology Today</h2>
+            <p>Commercial solar energy storage</p>
+            <i class="fa-regular fa-house"></i>
+            <h2>Environment Saving Technology</h2>
+            <p>Residential Energy storage</p>
+            <i class="fa-solid fa-dna"></i>
+            <h2>PLANT ECOLOGY</h2>
+            <p>Other Energy sources</p>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="content">
+            <div class="sliders" id="sliders">
+                <h1>OUR CURRENT PROJECTS</h1>
+                <p style="max-width: 800px; margin: 20px auto 40px; padding: 0 20px;">Lorem ipsum dolor sit amet consectetur adipisicing elit. Voluptatibus iusto recusandae corrupti facere quas assumenda! Et, quidem sint excepturi quaerat pariatur rem facere.</p>
+                <div class="slid-track" id="track">
+                    <div class="slid"><img src="https://picsum.photos/id/1018/400/250"><p>Mountain Nature</p></div>
+                    <div class="slid"><img src="https://picsum.photos/id/1015/400/250"><p>Forest View</p></div>
+                    <div class="slid"><img src="https://picsum.photos/id/1016/400/250"><p>River Beauty</p></div>
+                    <div class="slid"><img src="https://picsum.photos/id/1020/400/250"><p>Sunset Sky</p></div>
+                    <div class="slid"><img src="https://picsum.photos/id/1024/400/250"><p>Ocean Waves</p></div>
+                    <div class="slid"><img src="https://picsum.photos/id/1018/400/250"><p>Mountain Nature</p></div>
+                    <div class="slid"><img src="https://picsum.photos/id/1015/400/250"><p>Forest View</p></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="funding">
+        <div class="fund1"><h1>FUNDRAISING CAMPAIGN</h1></div>
+        <div class="fund2">
+            <div class="animal1 ani">
+                <img src="feeding-1170x800-560x385.jpg" alt="Animal Feed">
+                <h1>Animal feed</h1>
+                <p>Lorem ipsum dolor sit amet consectetur, adipisicing elit. Voluptatum autem eius repudiandae quos dolorem maiores odit sed obcaecati cum veritatis molestias.</p>
+                <a href="animal1.html"><button>Donate</button></a>
+            </div>
+            <div class="animal2 ani">
+                <img src="white-tiger-1170x800-560x385.jpg" alt="White Tiger">
+                <h1>Save White Tiger</h1>
+                <p>Lorem ipsum dolor sit amet consectetur, adipisicing elit. Voluptatum autem eius repudiandae quos dolorem maiores odit sed obcaecati cum veritatis molestias.</p>
+                <a href="animal2.html"><button>Donate</button></a>
+            </div>
+            <div class="animal3 ani">
+                <img src="elephant-1170x800-560x385.jpg" alt="Elephant">
+                <h1>40,000 Elephant</h1>
+                <p>Lorem ipsum dolor sit amet consectetur, adipisicing elit. Voluptatum autem eius repudiandae quos dolorem maiores odit sed obcaecati cum veritatis molestias.</p>
+                <a href="animal3.html"><button>Donate</button></a>
+            </div>
+        </div>
+    </div>
+
+    <div class="team">
+        <h1 class="title">Our Nature World Team</h1>
+        <div class="rr">
+            <div class="ss" id="ss">
+                <div class="ds">
+                    <img src="https://i.pravatar.cc/150?img=11">
+                    <h3>Aarav Sharma</h3>
+                    <h4>Nature Researcher</h4>
+                    <p>Studies forests and ecosystems to protect biodiversity and promote sustainability.</p>
+                </div>
+                <div class="ds">
+                    <img src="https://i.pravatar.cc/150?img=12">
+                     <h3>Meera Patel</h3>
+                    <h4>Environmental Educator</h4>
+                    <p>Conducts programs to teach people about protecting nature and living sustainably.</p>
+                </div>
+                <div class="ds">
+                    <img src="https://i.pravatar.cc/150?img=13">
+                    <h3>Rohan Gupta</h3>
+                    <h4>Wildlife Photographer</h4>
+                    <p>Captures wildlife and landscapes to inspire people to appreciate nature.</p>
+                </div>
+                <div class="ds">
+                    <img src="https://i.pravatar.cc/150?img=14">
+                    <h3>Ananya Verma</h3>
+                    <h4>Conservation Specialist</h4>
+                    <p>Works on protecting endangered species and restoring natural habitats.</p>
+                </div>
+                <div class="ds">
+                    <img src="https://i.pravatar.cc/150?img=15">
+                    <h3>Kabir Singh</h3>
+                    <h4>Eco Tourism Guide</h4>
+                    <p>Leads eco-friendly tours to help people explore nature responsibly.</p>
+                </div>
+                <div class="ds">
+                    <img src="https://i.pravatar.cc/150?img=16">
+                    <h3>Neha Kapoor</h3>
+                    <h4>Sustainability Advisor</h4>
+                    <p>Promotes green solutions and sustainable practices for communities.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-about">
+                <h2>Nature World</h2>
+                <p>Nature World is dedicated to protecting our planet, promoting sustainability, and inspiring people to explore the beauty of nature.</p>
+            </div>
+            <div class="footer-links">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="#">Home</a></li>
+                    <li><a href="#">About</a></li>
+                    <li><a href="#">Gallery</a></li>
+                    <li><a href="#">Team</a></li>
+                    <li><a href="#">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-contact">
+                <h3>Contact</h3>
+                <p>Email: info@natureworld.com</p>
+                <p>Phone: +91 98765 43210</p>
+                <p>Location: India</p>
+            </div>
+            <div class="footer-newsletter">
+                <h3>Subscribe</h3>
+                <p>Get nature updates and eco tips.</p>
+                <input type="email" placeholder="Enter your email" id="email">
+                <button onclick="subscribe()">Subscribe</button>
+                <p id="message"></p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© <span id="year"></span> Nature World. All rights reserved.</p>
+            <div class="social-icons">
+                <a href="#">🌿</a>
+                <a href="#">🌍</a>
+                <a href="#">🐦</a>
+                <a href="#">📷</a>
+            </div>
+        </div>
+    </footer>
+<script>
+    // 1. Hamburger Menu with Icon Change
+    // const hamburger = document.getElementById('hamburger');
+    // const bar2 = document.getElementById('bar2');
+    // hamburger.addEventListener('click', () => {
+    //     bar2.classList.toggle('active');
+    //     hamburger.innerHTML = bar2.classList.contains('active')? '<i class="fa-solid fa-xmark"></i>' : '<i class="fa-solid fa-bars"></i>';
+    // });
+
+    // 2. Main Image Slider - Side by Side
+    // const slides = document.querySelector(".slides");
+    // const slide = document.querySelectorAll(".slide");
+    // let index = 0;
+    // let isDragging = false;
+    // let startX = 0;
+
+    function autoSlide() {
+        index++;
+        if (index >= slide.length) index = 0;
+        slides.style.transform = `translateX(-${index * 100}%)`;
+    }
+
+    // let slideInterval = setInterval(autoSlide, 4000);
+
+    // Mouse drag
+    slides.addEventListener("mousedown", (e) => {
+        isDragging = true;
+        startX = e.pageX;
+        clearInterval(slideInterval);
+        slides.style.cursor = 'grabbing';
+    });
+
+    slides.addEventListener("mouseup", (e) => {
+        if (!isDragging) return;
+        isDragging = false;
+        slides.style.cursor = 'grab';
+        let move = e.pageX - startX;
+        if (move > 50 && index > 0) index--;
+        if (move < -50 && index < slide.length - 1) index++;
+        slides.style.transform = `translateX(-${index * 100}%)`;
+        slideInterval = setInterval(autoSlide, 4000);
+    });
+
+    slides.addEventListener("mouseleave", () => {
+        if(isDragging) {
+            isDragging = false;
+            slides.style.cursor = 'grab';
+            slideInterval = setInterval(autoSlide, 4000);
+        }
+    });
+
+    // Touch support for mobile
+    slides.addEventListener("touchstart", (e) => {
+        isDragging = true;
+        startX = e.touches[0].pageX;
+        clearInterval(slideInterval);
+    });
+
+    slides.addEventListener("touchend", (e) => {
+        if (!isDragging) return;
+        isDragging = false;
+        let move = e.changedTouches[0].pageX - startX;
+        if (move > 50 && index > 0) index--;
+        if (move < -50 && index < slide.length - 1) index++;
+        slides.style.transform = `translateX(-${index * 100}%)`;
+        slideInterval = setInterval(autoSlide, 4000);
+    });
+
+    // 3. Team Slider Auto
+    const ss = document.getElementById("ss");
+    const ds = document.querySelectorAll(".ds");
+    let teamIndex = 0;
+    const cardWidth = 380; // 340px width + 40px margin
+
+    function slideTeam() {
+        teamIndex++;
+        if (teamIndex > ds.length - 3) {
+            teamIndex = 0;
+        }
+        ss.style.transform = `translateX(-${teamIndex * cardWidth}px)`;
+    }
+
+    setInterval(slideTeam, 3000);
+
+    // 4. Dynamic year
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    // 5. Subscribe function
+    function subscribe() {
+        let email = document.getElementById("email").value;
+        let message = document.getElementById("message");
+        if (email === "") {
+            message.innerHTML = "Please enter your email";
+            message.style.color = "yellow";
+        } else {
+            message.innerHTML = "Thank you for subscribing!";
+            message.style.color = "lightgreen";
+            document.getElementById("email").value = "";
+        }
+    }
+</script>
+</body>
+</html>

@@ -1,0 +1,814 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css"
+        integrity="sha512-DxV+EoADOkOygM4IR9yXP8Sb2qwgidEmeqAEmDKIOfPRQZOWbXCzLC6vjbZyy0vPisbH2SyW27+ddLVCN+OMzQ=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" />
+    <title>services.globalsphere.in</title>
+    <style>
+        * {
+            margin: 0%;
+            padding: 0px;
+            box-sizing: border-box;
+            cursor: pointer;
+        }
+
+        .nav {
+            height: 8vh;
+            width: 100%;
+            background-color: rgb(62, 107, 62);
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+        }
+
+        .nav1 {
+            height: 7vh;
+            width: 65%;
+            color: white;
+            font-size: 20px;
+            align-content: center;
+            display: flex;
+            align-items: center;
+        }
+
+        .nav2 {
+            height: 7vh;
+            width: 15%;
+            color: white;
+            font-size: 25px;
+            align-content: center;
+            align-items: center;
+            text-align: center;
+            display: flex;
+            justify-content: space-around;
+        }
+
+        .navbar {
+            height: 12vh;
+            width: 100%;
+            background-color: white;
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            position: sticky;
+            top: 0%;
+            z-index: 1000;
+        }
+
+        .bar1 {
+            height: 12vh;
+            width: 20%;
+            background-image: url(greensphere.png);
+            background-repeat: no-repeat;
+            background-size: 55%;
+            background-position: center;
+        }
+
+        .bar2 {
+            height: 11vh;
+            width: 60%;
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+        }
+
+        .hamburger {
+            display: none;
+            font-size: 28px;
+            background: none;
+            border: none;
+            color: #125037;
+            cursor: pointer;
+            padding: 10px;
+        }
+
+        #nav {
+            height: 6vh;
+            width: 140px;
+            border: none;
+            font-family: sans-serif;
+            font-size: 1rem;
+            color: black;
+            padding: 10px;
+        }
+
+        #nav:hover {
+            height: 6vh;
+            background-color: #125037;
+            color: white;
+            border-radius: 10px;
+            font-family: sans-serif;
+            font-size: 1rem;
+            box-shadow: 2px 2px 10px 2px black;
+        }
+
+        .headerimg {
+            height: 30vh;
+            width: 100%;
+            background-color: black;
+            background-image: url(ai-generated-nature-plant-green-bouquet-sunlit-ai-generated-photo.jpg);
+            background-repeat: no-repeat;
+            background-size: cover;
+            background-position: center;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: white;
+        }
+
+        .services {
+            height: 180vh;
+            width: 100%;
+            text-align: center;
+            line-height: normal;
+            margin-top: 20px;
+            font-family: sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: space-evenly;
+        }
+
+        .ser1 {
+            height: 15vh;
+            width: 70%;
+        }
+
+        .ser2 {
+            height: 65vh;
+            width: 90%;
+            display: flex;
+            justify-content: space-evenly;
+            align-items: center;
+        }
+
+        .ser3 {
+            height: 65vh;
+            width: 90%;
+            display: flex;
+            justify-content: space-evenly;
+            align-items: center;
+        }
+
+        .aa {
+            height: 30vh;
+            width: 400px;
+            filter: blur(30%);
+            filter: brightness(100%);
+            filter: opacity(80%);
+            background-color: rgb(202, 200, 197);
+            position: relative;
+            bottom: 53vh;
+            left: 24px;
+            transition: 0.3s;
+        }
+
+        .aa:hover {
+            height: 30vh;
+            width: 400px;
+            background: none;
+        }
+
+        .box {
+            height: 65vh;
+            width: 30%;
+            padding: 10px;
+            position: relative;
+        }
+
+        .box>img {
+            height: 35vh;
+            width: 100%;
+            background-color: rgb(161, 91, 0);
+        }
+
+        .box>a>button {
+            height: 40px;
+            width: 120px;
+            font-weight: 500;
+            font-size: 18px;
+            background-color: lightgreen;
+        }
+
+        .box>a>button:hover {
+            height: 40px;
+            width: 120px;
+            font-weight: 500;
+            font-size: 18px;
+            color: white;
+            border-radius: 10px;
+            box-shadow: 2px 2px 10px 2px green;
+            background-color: rgb(0, 0, 0);
+            border: 2px solid white;
+        }
+
+        .project {
+            height: 120vh;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-evenly;
+            align-items: center;
+            border-top: 2px solid darkgreen;
+            padding: 10px;
+        }
+
+        .pro1 {
+            height: 20vh;
+            width: 70%;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .pro2 {
+            height: 10vh;
+            width: 90%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        #pro1 {
+            height: 10vh;
+            width: 90%;
+            display: flex;
+            justify-content: space-evenly;
+            align-items: center;
+        }
+
+        #pro1>a>button {
+            height: 7vh;
+            width: 150px;
+            background-color: black;
+            color: white;
+            font-size: 20px;
+            border-radius: 15px;
+            margin: 10 9pxpx;
+            padding: 3px 3px;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        #pro1>a>button:hover {
+            height: 7vh;
+            width: 150px;
+            background-color: #125037;
+            box-shadow: 2px 2px 10px 2px black;
+            color: white;
+            font-size: 20px;
+            border-radius: 15px;
+            margin-left: 20px;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        #pro2 {
+            height: 62vh;
+            width: 90%;
+            display: flex;
+            justify-content: space-evenly;
+            align-items: center;
+        }
+
+        .image-container {
+            height: 33vh;
+            width: 450px;
+            display: flex;
+            justify-content: space-evenly;
+            align-items: center;
+            position: relative;
+            margin-left: 100px;
+        }
+
+        .image-container img {
+            height: 33vh;
+            width: 450px;
+            display: block;
+            border-radius: 10px;
+        }
+
+        .overlay {
+            height: 33vh;
+            width: 450px;
+            position: absolute;
+            padding: 0px;
+            background: rgba(0, 0, 0, 0.5);
+            color: #fff;
+            text-align: center;
+            opacity: 0;
+            transition: 0.5s;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            border-radius: 8px;
+        }
+
+        .overlay h1 {
+            margin: 0;
+            color: red;
+        }
+
+        .overlay>i {
+            font-size: 20px;
+            background-color: white;
+            color: black;
+            padding: 8px;
+            border-radius: 50%;
+            margin: 0 5px;
+        }
+
+        .overlay>p {
+            font-family: sans-serif;
+        }
+
+        .image-container:hover .overlay {
+            opacity: 1;
+        }
+
+        .overflowcontainer {
+            height: 35vh;
+            width: 100%;
+            display: flex;
+            justify-content: space-evenly;
+            align-items: center;
+        }
+
+        .overflowcontainer1 {
+            height: 35vh;
+            width: 100%;
+            display: flex;
+            justify-content: space-evenly;
+            align-items: center;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            30% { transform: translateY(-15px); }
+            50% { transform: translateY(5px); }
+            70% { transform: translateY(-8px); }
+        }
+
+        .image-container:hover .title {
+            animation: jackInTheBox 0.6s ease;
+        }
+
+        .footer {
+            background: #0b3323;
+            color: white;
+            padding: 40px;
+            font-family: Arial;
+            border-top: 2px solid rgb(0, 0, 0);
+        }
+
+        .footer-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        .footer-container div {
+            flex: 1;
+            min-width: 220px;
+            margin: 20px;
+        }
+
+        .footer h2 {
+            color: #95d5b2;
+        }
+
+        .footer h3 {
+            margin-bottom: 10px;
+        }
+
+        .footer-links ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .footer-links li {
+            margin: 8px 0;
+        }
+
+        .footer-links a {
+            color: white;
+            text-decoration: none;
+        }
+
+        .footer-links a:hover {
+            color: #95d5b2;
+        }
+
+        .footer-newsletter input {
+            padding: 10px;
+            width: 70%;
+            border: none;
+            border-radius: 4px;
+        }
+
+        .footer-newsletter button {
+            padding: 10px 15px;
+            background: #2d6a4f;
+            border: none;
+            color: white;
+            cursor: pointer;
+            border-radius: 4px;
+        }
+
+        .footer-newsletter button:hover {
+            background: #40916c;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255, 255, 255, 0.2);
+            margin-top: 30px;
+            padding-top: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .social-icons a {
+            margin: 0 8px;
+            font-size: 20px;
+            text-decoration: none;
+            color: white;
+        }
+
+        .social-icons a:hover {
+            color: #95d5b2;
+        }
+
+        /* SIRF MOBILE KE LIYE FIX - DESKTOP BILKUL SAME RAHEGA */
+        @media only screen and (max-width: 768px) {
+            .nav1 { font-size: 14px; width: auto; }
+            .nav1 p { display: none; }
+            .nav2 { width: auto; gap: 15px; }
+
+            .hamburger { display: block; }
+
+            .bar2 {
+                position: fixed;
+                top: 12vh;
+                left: -100%;
+                width: 100%;
+                height: 88vh;
+                background: white;
+                flex-direction: column;
+                justify-content: flex-start;
+                padding-top: 30px;
+                transition: 0.4s ease;
+                box-shadow: 2px 0 15px rgba(0,0,0,0.2);
+                z-index: 999;
+            }
+
+            .bar2.active { left: 0; }
+            .bar2 a { width: 90%; margin: 5px 0; }
+            #nav { width: 100%; height: 50px; }
+
+            /* MOBILE PE FIXED HEIGHT HATAO */
+            .services { height: auto; padding: 20px 0; }
+            .ser1 { width: 90%; height: auto; margin-bottom: 30px; }
+            .ser2, .ser3 { 
+                flex-direction: column; 
+                height: auto; 
+                gap: 30px;
+                width: 100%;
+            }
+            .box { 
+                width: 90%; 
+                height: 100vh; 
+                margin-bottom: 20px;
+            }
+            .box>img { height: 55vh; }
+            .aa { display: none; }
+
+            .project { height: auto; padding: 40px 0; }
+            .pro1 { width: 90%; height: auto; margin-bottom: 20px; }
+            .pro2 { height: auto; }
+            #pro1 { 
+                /* flex-direction: column;  */
+                height: auto; 
+                gap: 10px;
+                width: 100%;
+            }
+            #pro1 > a > button { 
+                width: 96%; 
+                margin: 8px 40;
+                height: 58px;
+            }
+
+            .overflowcontainer, .overflowcontainer1 {
+                flex-direction: column;
+                height: auto;
+                gap: 20px;
+            }
+            .image-container {
+                width: 45%;
+                margin: 0;
+                height: 32vh;
+            }
+            .image-container img {
+                width: 100%;
+                height: 25vh;
+            }
+            .overlay {
+                width: 100%;
+                height: 25vh;
+            }
+
+            .footer-bottom {
+                flex-direction: column;
+                text-align: center;
+                gap: 15px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="nav">
+        <div class="nav1">
+            <i class="fa-solid fa-phone"></i> &nbsp;&nbsp;
+            <p>(+91) 9676478756</p> &nbsp; &nbsp;&nbsp;&nbsp;
+            <i class="fa-solid fa-envelope"></i>&nbsp;&nbsp;&nbsp;
+            <p>infosolor@gmail.com</p>
+        </div>
+        <div class="nav2">
+            <i class="fa-brands fa-instagram"></i>
+            <i class="fa-brands fa-facebook"></i>
+            <i class="fa-brands fa-snapchat"></i>
+            <i class="fa-brands fa-google"></i>
+        </div>
+    </div>
+    <div class="navbar">
+        <div class="bar1"><img src="" alt=""></div>
+        <button class="hamburger" id="hamburger"><i class="fa-solid fa-bars"></i></button>
+        <div class="bar2" id="bar2">
+            <a href="natureweb.html"><select name="" id="nav">
+                    <option value="">HOME</option>
+                </select></a>
+            <a href="natureservices.html"><select name="" id="nav">
+                    <option value="">SERVICES</option>
+                </select></a>
+            <a href="natureaboutus.html">
+                <select name="" id="nav">
+                    <option value="">ABOUT US</option>
+                </select></a>
+            <a href="naturecontacts.html">
+                <select name="" id="nav">
+                    <option value="">CONTACTS</option>
+                </select></a>
+            <a href="">
+                <select name="" id="nav">
+                    <option value="">INFO</option>
+                </select></a>
+        </div>
+    </div>
+    <div class="headerimg">
+        <h1>SERIVICES</h1>
+        <p>HOME >> SERIVICES</p>
+    </div>
+    <div class="services">
+        <h1>OUR SERVICES</h1>
+        <div class="ser1">
+            <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Laborum iure deserunt adipisci tenetur dolore
+                impedit illum, reiciendis ex dignissimos quia eius voluptas accusantium hic quasi fugiat molestias
+                suscipit ullam? Animi?</p>
+        </div>
+        <div class="ser2">
+            <div class="box">
+                <img src="water-pollution-737x415-560x385.jpg" alt="">
+                <h2>Saving Water</h2>
+                <p>Lorem ipsum, dolor sit amet consectetur adipisicing elit. Optio culpa animi id temporibus eum ratione
+                    error aliquid? Eius officia incidunt provident nobis expedita molestiae temporibus minima ut commodi
+                    dignissimos. Repellendus!</p> <br>
+                <a href=""><button>Read more</button></a>
+                <div class="aa"></div>
+            </div>
+            <div class="box">
+                <img src="save-forests-737x415-560x385.jpg" alt="">
+                <h2>Saving Forest</h2>
+                <p>Lorem ipsum, dolor sit amet consectetur adipisicing elit. Optio culpa animi id temporibus eum ratione
+                    error aliquid? Eius officia incidunt provident nobis expedita molestiae temporibus minima ut commodi
+                    dignissimos. Repellendus!</p> <br>
+                <a href=""><button>Read more</button></a>
+                <div class="aa"></div>
+            </div>
+            <div class="box">
+                <img src="recycle-737x415-560x385.jpg" alt="">
+                <h2>Recycling</h2>
+                <p>Lorem ipsum, dolor sit amet consectetur adipisicing elit. Optio culpa animi id temporibus eum ratione
+                    error aliquid? Eius officia incidunt provident nobis expedita molestiae temporibus minima ut commodi
+                    dignissimos. Repellendus!</p> <br>
+                <a href=""><button>Read more</button></a>
+                <div class="aa"></div>
+            </div>
+        </div>
+        <div class="ser3">
+            <div class="box">
+                <img src="wind-energy-737x415-560x385.jpg" alt="">
+                <h2>Wind Energy</h2>
+                <p>Lorem ipsum, dolor sit amet consectetur adipisicing elit. Optio culpa animi id temporibus eum ratione
+                    error aliquid? Eius officia incidunt provident nobis expedita molestiae temporibus minima ut commodi
+                    dignissimos. Repellendus!</p> <br>
+                <a href=""><button>Read more</button></a>
+                <div class="aa"></div>
+            </div>
+            <div class="box">
+                <img src="solar-panels-737x415-560x385.jpg" alt="">
+                <h2>Solar Panels</h2>
+                <p>Lorem ipsum, dolor sit amet consectetur adipisicing elit. Optio culpa animi id temporibus eum ratione
+                    error aliquid? Eius officia incidunt provident nobis expedita molestiae temporibus minima ut commodi
+                    dignissimos. Repellendus!</p> <br>
+                <a href=""><button>Read more</button></a>
+                <div class="aa"></div>
+            </div>
+            <div class="box">
+                <img src="young-planting-737x415-560x385.jpg" alt="">
+                <h2>Young Planting</h2>
+                <p>Lorem ipsum, dolor sit amet consectetur adipisicing elit. Optio culpa animi id temporibus eum ratione
+                    error aliquid? Eius officia incidunt provident nobis expedita molestiae temporibus minima ut commodi
+                    dignissimos. Repellendus!</p> <br>
+                <a href=""><button>Read more</button></a>
+                <div class="aa"></div>
+            </div>
+        </div>
+    </div>
+    <div class="project">
+        <div class="pro1">
+            <h1>RECENT PROJECTS</h1> <br> <br>
+            <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Explicabo earum totam voluptatem distinctio quos
+                eum unde, dicta cumque inventore assumenda, corporis possimus reprehenderit, ad vel. Qui quis
+                reprehenderit totam quisquam!</p>
+        </div>
+        <div class="pro2">
+            <div id="pro1">
+                <a href=""> <button>Show all</button></a>
+                <a href=""> <button>Climate</button></a>
+                <a href=""> <button>Ecology</button></a>
+                <a href=""> <button>Environment</button></a>
+                <a href=""> <button>Recycling</button></a>
+                <a href=""> <button>Wild Animals</button></a>
+            </div>
+        </div>
+        <div class="overflowcontainer">
+            <div class="image-container pro3">
+                <img src="plantgrowing1.webp" alt="Nature Image">
+                <div class="overlay">
+                    <h1 class="title">Western Agriculture</h1>
+                    <p>Lorem ipsum dolor sit, amet consectetur adipisicing elit. Est sed nulla facilis veniam incidunt,
+                        voluptatibus reiciendis itaque cupiditate similique in?</p> <br> <br>
+                    <i class="fa-solid fa-share"></i>
+                    <i class="fa-solid fa-list"></i>
+                </div>
+            </div>
+            <div class="image-container pro3">
+                <img src="plant-growing-from-soil_23-2151729575.avif" alt="Nature Image">
+                <div class="overlay">
+                    <h1 class="title">Plant Growing</h1>
+                    <p>Lorem ipsum dolor sit, amet consectetur adipisicing elit. Est sed nulla facilis veniam incidunt,
+                        voluptatibus reiciendis itaque cupiditate similique in?</p> <br> <br>
+                    <i class="fa-solid fa-share"></i>
+                    <i class="fa-solid fa-list"></i>
+                </div>
+            </div>
+            <div class="image-container pro3">
+                <img src="white-tiger-1170x800-560x385.jpg" alt="Nature Image">
+                <div class="overlay">
+                    <h1 class="title">White Tiger</h1>
+                    <p>Lorem ipsum dolor sit, amet consectetur adipisicing elit. Est sed nulla facilis veniam incidunt,
+                        voluptatibus reiciendis itaque cupiditate similique in?</p> <br> <br>
+                    <i class="fa-solid fa-share"></i>
+                    <i class="fa-solid fa-list"></i>
+                </div>
+            </div>
+        </div>
+
+        <div class="overflowcontainer1">
+            <div class="image-container pro3">
+                <img src="water-pollution-737x415-560x385.jpg" alt="Nature Image">
+                <div class="overlay">
+                    <h1 class="title">Save Water</h1>
+                    <p>Lorem ipsum dolor sit, amet consectetur adipisicing elit. Est sed nulla facilis veniam incidunt,
+                        voluptatibus reiciendis itaque cupiditate similique in?</p> <br> <br>
+                    <i class="fa-solid fa-share"></i>
+                    <i class="fa-solid fa-list"></i>
+                </div>
+            </div>
+            <div class="image-container pro3">
+                <img src="wind-energy-737x415-560x385.jpg" alt="Nature Image">
+                <div class="overlay">
+                    <h1 class="title">Wind Energy</h1>
+                    <p>Lorem ipsum dolor sit, amet consectetur adipisicing elit. Est sed nulla facilis veniam incidunt,
+                        voluptatibus reiciendis itaque cupiditate similique in?</p> <br> <br>
+                    <i class="fa-solid fa-share"></i>
+                    <i class="fa-solid fa-list"></i>
+                </div>
+            </div>
+            <div class="image-container pro3">
+                <img src="solar-panels-737x415-560x385.jpg" alt="Nature Image">
+                <div class="overlay">
+                    <h1 class="title">Solar Panels</h1>
+                    <p>Lorem ipsum dolor sit, amet consectetur adipisicing elit. Est sed nulla facilis veniam incidunt,
+                        voluptatibus reiciendis itaque cupiditate similique in?</p> <br> <br>
+                    <i class="fa-solid fa-share"></i>
+                    <i class="fa-solid fa-list"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-about">
+                <h2>Green Sphere</h2> <br>
+                <p>
+                    Nature World is dedicated to protecting our planet, promoting sustainability,
+                    and inspiring people to explore the beauty of nature.
+                </p>
+            </div>
+            <div class="footer-links">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="#">Home</a></li>
+                    <li><a href="#">About</a></li>
+                    <li><a href="#">Gallery</a></li>
+                    <li><a href="#">Team</a></li>
+                    <li><a href="#">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-contact">
+                <h3>Contact</h3>
+                <p>Email: info@natureworld.com</p>
+                <p>Phone: +91 98765 43210</p>
+                <p>Location: India</p>
+            </div>
+            <div class="footer-newsletter">
+                <h3>Subscribe</h3>
+                <p>Get nature updates and eco tips.</p> <br>
+                <input type="email" placeholder="Enter your email" id="email"> <br> <br><br>
+                <button onclick="subscribe()">Subscribe</button>
+                <p id="message"></p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© <span id="year"></span> Green Sphere.in All rights reserved.</p>
+            <div class="social-icons">
+                <a href="#">🌿</a>
+                <a href="#">🌍</a>
+                <a href="#">🐦</a>
+                <a href="#">📷</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Hamburger Menu
+        const hamburger = document.getElementById('hamburger');
+        const bar2 = document.getElementById('bar2');
+        hamburger.addEventListener('click', () => {
+            bar2.classList.toggle('active');
+            hamburger.innerHTML = bar2.classList.contains('active')? '<i class="fa-solid fa-xmark"></i>' : '<i class="fa-solid fa-bars"></i>';
+        });
+
+        // dynamic year
+        document.getElementById("year").textContent = new Date().getFullYear();
+
+        function subscribe() {
+            let email = document.getElementById("email").value;
+            let message = document.getElementById("message");
+            if (email === "") {
+                message.innerHTML = "Please enter your email";
+                message.style.color = "yellow";
+            } else {
+                message.innerHTML = "Thank you for subscribing!";
+                message.style.color = "lightgreen";
+                document.getElementById("email").value = "";
+            }
+        }
+    </script>
+    <div class="nav" style="background-color: #123f2d; border-top: 2px solid gray;">
+        <div class="nav1">
+            <i class="fa-solid fa-phone"></i> &nbsp;&nbsp;
+            <p>(+91) 9676478756</p> &nbsp; &nbsp;&nbsp;&nbsp;
+            <i class="fa-solid fa-envelope"></i>&nbsp;&nbsp;&nbsp;
+            <p>infosolor@gmail.com</p>
+        </div>
+        <div class="nav2">
+            <i class="fa-brands fa-instagram"></i>
+            <i class="fa-brands fa-facebook"></i>
+            <i class="fa-brands fa-snapchat"></i>
+            <i class="fa-brands fa-google"></i>
+        </div>
+    </div>
+</body>
+
+</html>

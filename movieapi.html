@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Movie Search App</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: rgb(138, 118, 80);
+            color: rgb(0, 0, 0);
+            text-align: center;
+        }
+
+        h1 {
+            margin-top: 20px;
+        }
+
+        input {
+            padding: 10px;
+            width: 250px;
+            border-radius: 5px;
+            border: 2px solid black;
+        }
+
+        button {
+            padding: 10px;
+            background: red;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .movie {
+            margin-top: 20px;
+            background: #1e1e1e;
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            display: inline-block;
+        }
+
+        .movie:hover {
+            color: white;
+            background: #000000;
+            box-shadow: 5px 5px 15px 5px black;
+        }
+
+        img {
+            width: 200px;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>🎬 Movie Search App</h1>
+
+    <input type="text" id="movieName" placeholder="Enter movie name">
+    <button onclick="getMovie()">Search</button>
+
+    <div id="result"></div>
+
+    <script>
+        async function getMovie() {
+            const movie = document.getElementById("movieName").value;
+
+            if (!movie) {
+                alert("Enter movie name!");
+                return;
+            }
+
+            const apiKey = "ab731600"; // 🔑 Put your API key here
+
+            const url = `https://www.omdbapi.com/?t=${movie}&apikey=${apiKey}`;
+
+            try {
+                const response = await fetch(url);
+                const data = await response.json();
+                console.log(data);
+
+                if (data.Response === "True") {
+                    document.getElementById("result").innerHTML = `
+                <div class="movie">
+                    <h2>${data.Title}</h2>
+                    <img src="${data.Poster}">
+                    <p><strong>Year:</strong> ${data.Year}</p>
+                    <p><strong>Genre:</strong> ${data.Genre}</p>
+                    <p><strong>IMDB:</strong> ⭐ ${data.imdbRating}</p>
+                    <p>${data.Plot}</p>
+                </div>
+            `;
+                } else {
+                    document.getElementById("result").innerHTML = "❌ Movie not found";
+                }
+            } catch (error) {
+                document.getElementById("result").innerHTML = "⚠️ Error fetching data";
+            }
+        }
+    </script>
+
+</body>
+
+</html>

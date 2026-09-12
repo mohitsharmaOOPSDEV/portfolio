@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mohit | Frontend Developer</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/scrollreveal"></script>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      scroll-behavior: smooth;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 60px;
+      background: var(--header-bg);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      backdrop-filter: blur(10px);
+      /* color: #38bdf8; border-bottom: 2px solid #38bdf8; */
+    }
+
+    :root {
+      --bg: #020617;
+      --bg-card: #0f172a;
+      --text: #e2e8f0;
+      --text-muted: #94a3b8;
+      --primary: #38bdf8;
+      --header-bg: rgba(2, 6, 23, 0.9);
+      --border: #1e293b;
+    }
+
+    body.light-theme {
+      --bg: #f8fafc;
+      --bg-card: #ffffff;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --primary: #0284c7;
+      --header-bg: rgba(248, 250, 252, 0.9);
+      --border: #e2e8f0;
+    }
+
+    .theme-toggle {
+      font-size: 24px;
+      cursor: pointer;
+      margin-right: 20px;
+      transition: 0.3s;
+      user-select: none;
+    }
+
+    .theme-toggle:hover {
+      transform: scale(1.2) rotate(20deg);
+    }
+
+    header h1 {
+      color: var(--primary);
+      font-weight: 700;
+    }
+
+    nav a {
+      margin: 0 15px;
+      color: var(--text);
+      text-decoration: none;
+      font-size: x-large;
+      font-weight: 600;
+    }
+
+    nav a:hover {
+      color: var(--primary);
+    }
+
+    .hero {
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 0 20px;
+    }
+
+    .hero h2 {
+      font-size: 56px;
+    }
+
+    .hero span {
+      color: var(--primary);
+    }
+
+    .typing {
+      font-size: 22px;
+      margin-top: 10px;
+      color: var(--text-muted);
+      height: 30px;
+    }
+
+    .btn {
+      margin-top: 25px;
+      padding: 14px 30px;
+      background: var(--primary);
+      color: #000;
+      border: none;
+      border-radius: 30px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .btn:hover {
+      transform: scale(1.05);
+    }
+
+    section {
+      padding: 80px 60px;
+    }
+
+    h2 {
+      font-size: 32px;
+      margin-bottom: 20px;
+      color: var(--primary);
+    }
+
+    .about p {
+      max-width: 700px;
+      line-height: 1.7;
+    }
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 25px;
+    }
+
+    .card {
+      background: var(--bg-card);
+      padding: 20px;
+      border-radius: 20px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+      transition: 0.3s;
+    }
+
+    .card:hover {
+      transform: translateY(-10px);
+    }
+
+    .card img {
+      width: 100%;
+      border-radius: 15px;
+      margin-bottom: 10px;
+    }
+
+    .card a {
+      display: inline-block;
+      margin-top: 10px;
+      color: var(--primary);
+    }
+
+    .skills-list {
+      width: 50%;
+      text-align: center;
+      font-size: 20px;
+      display: flex;
+      flex-direction: column;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .skill {
+      background: var(--bg-card);
+      /* width: 500px; */
+      color: var(--text);
+      padding: 10px 18px;
+      border-radius: 15px;
+      font-weight: 700;
+      border: 1px solid var(--border);
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+    }
+
+    .contact p {
+      margin: 10px 0;
+    }
+
+    footer {
+      text-align: center;
+      padding: 25px;
+      background: var(--bg);
+      border-top: 1px solid var(--border);
+      ;
+    }
+
+    @media(max-width:768px) {
+      section {
+        padding: 60px 20px;
+      }
+
+      .hero h2 {
+        font-size: 36px;
+      }
+
+      .skills-list {
+        width: 100%;
+      }
+
+
+
+      /* Normal Desktop Style */
+      header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 20px;
+        background: #0f172a;
+        color: white;
+      }
+
+      nav a {
+        color: white;
+        text-decoration: none;
+        margin-left: 20px;
+      }
+
+      .theme-toggle {
+        position: absolute;
+        right: 60px;
+        top: 22px;
+      }
+
+      /* Hamburger icon hide on desktop */
+      .hamburger {
+        color: var(--bg--card);
+        display: none;
+        cursor: pointer;
+      }
+      
+      .hamburger span {
+        display: block;
+        color: var(--bg--card);
+        width: 25px;
+        height: 3px;
+        margin: 5px 0;
+        background: var(--bg-card);
+        transition: 0.3s;
+      }
+
+      /* Mobile Responsive - 768px se chote screen pe */
+      @media (max-width: 768px) {
+        .hamburger {
+          /* color: var(--bg--card); */
+          background:var(--text);
+          padding: 5px 8px;
+          border-radius: 5px;
+          display: block;
+          /* Mobile pe show karo */
+        }
+        
+        .nav-menu {
+          position: fixed;
+          left: -100%;
+          /* Screen se bahar rakho */
+          top: 70px;
+          flex-direction: column;
+          background-color: #1e293b;
+          width: 100%;
+          text-align: center;
+          transition: 0.3s;
+          padding: 20px 0;
+        }
+        
+        .nav-menu a {
+          margin: 15px 0;
+          display: block;
+        }
+        
+        /* Jab menu active ho */
+        .nav-menu.active {
+          left: 0;
+          /* Screen pe le aao */
+        }
+
+        /* Hamburger ka X ban jaye jab open ho */
+        .hamburger.active span:nth-child(2) {
+          opacity: 0;
+        }
+
+        .hamburger.active span:nth-child(1) {
+          transform: translateY(8px) rotate(45deg);
+        }
+
+        .hamburger.active span:nth-child(3) {
+          transform: translateY(-8px) rotate(-45deg);
+        }
+      }
+
+      .social-links {
+        display: flex;
+        gap: 20px;
+        justify-content: center;
+        margin-top: 20px;
+        margin-bottom: 20px;
+      }
+
+      .social-links img {
+        border-radius: 5px;
+        background: var(--bg-card);
+        transition: transform 0.3s;
+      }
+
+      .social-links a:hover img {
+        transform: scale(1.2);
+        /* Hover pe thoda bada ho jaye */
+      }
+
+      .text-links a {
+        color: red;
+        text-decoration: none;
+        font-weight: 600;
+      }
+
+      .text-links a:hover {
+        text-decoration: underline;
+      }
+
+
+
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <h1>Mohit Sharma</h1>
+    <div class="theme-toggle" id="theme-toggle">🌙</div>
+
+    <!-- Ye hamburger icon add kar -->
+    <div class="hamburger" style="color: var(--text);">
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+
+    <nav class="nav-menu">
+      <a href="#">Home</a>
+      <a href="#about">About</a>
+      <a href="#projects">Projects</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+  <script>
+    const hamburger = document.querySelector(".hamburger");
+    const navMenu = document.querySelector(".nav-menu");
+
+    hamburger.addEventListener("click", () => {
+      // Menu ko open/close karo
+      hamburger.classList.toggle("active");
+      navMenu.classList.toggle("active");
+    });
+
+    // Link pe click karte hi menu band ho jaye
+    document.querySelectorAll(".nav-menu a").forEach(link =>
+      link.addEventListener("click", () => {
+        hamburger.classList.remove("active");
+        navMenu.classList.remove("active");
+      })
+    );
+  </script>
+
+  <section class="hero">
+    <h2>Hi, I'm <br> <span>Mohit Sharma</span></h2>
+    <div class="typing" id="typing"></div>
+    <a href="Mohit Frontend developer resume.pdf">
+      <button class="btn">Download Resume</button>
+    </a>
+  </section>
+
+  <section id="about" class="about">
+    <h2>About Me</h2>
+    <p>“I build fast, responsive websites and API-based applications like weather apps, news api, and real-time search
+      tools.” <br>
+      I am a passionate frontend developer who builds modern, responsive, and user-friendly web applications. I have
+      created real-world projects like Weather Apps, Sliders, and API-based apps. Currently improving my JavaScript
+      skills and looking for internship opportunities.</p>
+  </section>
+
+  <section id="projects" class="projects">
+    <h2>Projects</h2>
+    <div class="projects-grid">
+      <div class="card">
+        <img src="weater.jpg" alt="Weather App image">
+        <h3>Weather App</h3>
+        <p>Real-time weather app using API.</p>
+        <a href="weatherapi.html">Live Demo</a>
+      </div>
+      <div class="card">
+        <img src="news.webp" alt="New App image">
+        <h3>New Api</h3>
+        <p>Real-time news using API.</p>
+        <a href="newapi.html">Live Demo</a>
+      </div>
+      <div class="card">
+        <img src="movies.jpg" alt="Movies App image">
+        <h3>Movie Search</h3>
+        <p>Search movies with API integration.</p>
+        <a href="movieapi.html">Live Demo</a>
+      </div>
+      <div class="card">
+        <img src="plantgrowing1.webp" alt="Website image">
+        <h3>Green Sphere </h3>
+        <p>Attractive website realeted to nature.</p>
+        <a href="natureweb.html">Live Demo</a>
+      </div>
+      <div class="card">
+        <img src="tempp.webp" alt="Template">
+        <h3>Designed Template</h3>
+        <p>Designed responsive Template.</p>
+        <a href="codepen.html">Live Demo</a>
+      </div>
+      <div class="card">
+        <img src="paper.png" alt="Game image">
+        <h3>Stone Paper Scissor </h3>
+        <p>Game stone paper scissor.</p>
+        <a href="stonepaperscissor.html">Live Demo</a>
+      </div>
+      <div class="card">
+        <img src="tictoktia.jpg" alt="Game image">
+        <h3>Tic Tac Tok Game </h3>
+        <p>Tic tac tok game playing.</p>
+        <a href="tictokgame.html">Live Demo</a>
+      </div>
+      <div class="card">
+        <img src="calutor.jpg" alt="Calculator">
+        <h3>Premium Calculator </h3>
+        <p>calculator for calculation.</p>
+        <a href="calculator.html">Live Demo</a>
+      </div>
+      <div class="card">
+        <img src="snakeh.png" alt="Game">
+        <h3>Snake Game </h3>
+        <p>Hunger snake is running.</p>
+        <a href="snakegame.html">Live Demo</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="skills">
+    <h2>Skills</h2>
+    <div class="skills-list">
+      <div class="skill">HTML</div>
+      <div class="skill">CSS</div>
+      <div class="skill">JavaScript</div>
+      <div class="skill">JQuery</div>
+      <div class="skill">MySQL</div>
+      <div class="skill">React.js</div>
+      <div class="skill">Bootstrap</div>
+      <div class="skill">java(basics)</div>
+      <div class="skill">API Integration</div>
+      <div class="skill">Responsive Design</div>
+    </div>
+  </section>
+
+  <section id="contact" class="contact">
+    <h2>Contact Me</h2>
+    <p >Email: <a href="mailto:mohitsharmaji7017@gmail.com"
+        style="color: #38bdf8; text-decoration: none;">mohitsharmaji7017@gmail.com</a></p>
+    <p>Phone No.: <a href="tel:+919557220101" style="color: #38bdf8; text-decoration: none;">+91 95572-20101</a></p>
+
+    <!-- Social Links with Icons -->
+    <div class="social-links">
+      <!-- LinkedIn -->
+      <a href="https://www.linkedin.com/in/mohit-sharma-87b8753b6" target="_blank" rel="noopener noreferrer">
+        <img src="https://cdn-icons-png.flaticon.com/512/174/174857.png" alt="LinkedIn" width="32">
+      </a>
+
+      <!-- GitHub -->
+      <a href="https://github.com/mohitsharmaOOPSDEV" target="_blank" rel="noopener noreferrer">
+        <img src="https://cdn-icons-png.flaticon.com/512/25/25231.png" alt="GitHub" width="32">
+      </a>
+    </div>
+
+    <!-- Text Links bhi rakh sakta hai -->
+    <div class="text-links box">
+      <p><a href="https://www.linkedin.com/in/mohit-sharma-87b8753b6" target="_blank">LinkedIn</a> |
+        <a href="https://github.com/mohitsharmaOOPSDEV" target="_blank">GitHub</a>
+      </p>
+    </div>
+  </section>
+
+
+
+
+
+
+  <footer>
+    <p>© 2026 Mohit | All Rights Reserved</p>
+  </footer>
+
+  <script>
+    // Typing Effect
+    const text = ["Frontend Developer", "JavaScript Enthusiast", "Internship Seeker"];
+    let i = 0, j = 0, current = "", isDeleting = false;
+
+    function type() {
+      current = text[i];
+      document.getElementById("typing").textContent = current.substring(0, j);
+
+      if (!isDeleting && j < current.length) { j++; }
+      else if (isDeleting && j > 0) { j--; }
+      else {
+        isDeleting = !isDeleting;
+        if (!isDeleting) i = (i + 1) % text.length;
+      }
+      setTimeout(type, isDeleting ? 60 : 120);
+    }
+    type();
+
+    // Scroll Animation
+    ScrollReveal().reveal('.card', { delay: 200, distance: '50px', origin: 'bottom', interval: 200 });
+  </script>
+
+  <script>
+    // Dark/Light Theme Toggle
+    const themeToggle = document.getElementById('theme-toggle');
+    const body = document.body;
+
+    // Page load pe check kar user ki last choice
+    const currentTheme = localStorage.getItem('theme');
+    if (currentTheme === 'light') {
+      body.classList.add('light-theme');
+      themeToggle.textContent = '☀️';
+    }
+
+    themeToggle.addEventListener('click', () => {
+      body.classList.toggle('light-theme');
+
+      // Icon change kar
+      if (body.classList.contains('light-theme')) {
+        themeToggle.textContent = '☀️';
+        localStorage.setItem('theme', 'light'); // Save kar de
+      } else {
+        themeToggle.textContent = '🌙';
+        localStorage.setItem('theme', 'dark');
+      }
+    });
+
+    // Scroll Animation
+    ScrollReveal().reveal('.card', { delay: 200, distance: '50px', origin: 'bottom', interval: 200 });
+  </script>
+
+</body>
+
+</html>

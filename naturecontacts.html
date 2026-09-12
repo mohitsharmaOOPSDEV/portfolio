@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css"
+        integrity="sha512-DxV+EoADOkOygM4IR9yXP8Sb2qwgidEmeqAEmDKIOfPRQZOWbXCzLC6vjbZyy0vPisbH2SyW27+ddLVCN+OMzQ=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" />
+    <title>contacts.globalsphere.in</title>
+    <style>
+        * {
+            margin: 0%;
+            padding: 0px;
+            box-sizing: border-box;
+        }
+
+        .nav {
+            height: 8vh;
+            width: 100%;
+            background-color: rgb(62, 107, 62);
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+        }
+
+        .nav1 {
+            height: 7vh;
+            width: 65%;
+            color: white;
+            font-size: 20px;
+            align-content: center;
+            display: flex;
+            align-items: center;
+        }
+
+        .nav2 {
+            height: 7vh;
+            width: 15%;
+            color: white;
+            font-size: 25px;
+            align-content: center;
+            align-items: center;
+            text-align: center;
+            display: flex;
+            justify-content: space-around;
+        }
+
+        .navbar {
+            height: 12vh;
+            width: 100%;
+            background-color: white;
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            position: sticky;
+            top: 0%;
+            z-index: 1000;
+        }
+
+        .bar1 {
+            height: 12vh;
+            width: 20%;
+            background-image: url(greensphere.png);
+            background-repeat: no-repeat;
+            background-size: 55%;
+            background-position: center;
+        }
+
+        .bar2 {
+            height: 11vh;
+            width: 60%;
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+        }
+
+        .hamburger {
+            display: none;
+            font-size: 28px;
+            background: none;
+            border: none;
+            color: #125037;
+            cursor: pointer;
+            padding: 10px;
+        }
+
+        #nav {
+            height: 6vh;
+            width: 140px;
+            border: none;
+            font-family: sans-serif;
+            font-size: 1rem;
+            color: black;
+            padding: 10px;
+        }
+
+        #nav:hover {
+            height: 6vh;
+            background-color: #125037;
+            color: white;
+            border-radius: 10px;
+            font-family: sans-serif;
+            font-size: 1rem;
+            box-shadow: 2px 2px 10px 2px black;
+        }
+
+        .headerimg {
+            height: 20vh;
+            width: 100%;
+            color: #125037;
+            background-color: rgb(238, 236, 236);
+            display: flex;
+            padding: 30px;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .container {
+            height: 70vh;
+            width: 100%;
+            display: flex;
+            justify-content: space-evenly;
+            align-items: center;
+        }
+
+        .box {
+            height: 45vh;
+            width: 30%;
+            background-color: rgb(255, 255, 255);
+            color: #000000;
+            font-size: 27px;
+            text-align: center;
+            align-items: center;
+            box-shadow: 2px 2px 10px 2px black;
+            border-radius: 10px;
+            transition: 0.3s;
+        }
+
+        .box:hover {
+            transform: translateY(-10px);
+            box-shadow: 2px 2px 15px 2px #125037;
+        }
+
+        .box i {
+            font-size: 40px;
+            color: #125037;
+        }
+
+        .form {
+            height: 100vh;
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 20px 0;
+        }
+
+        .baseF {
+            height: 80vh;
+            width: 80%;
+            padding: 30px 10px;
+            font-size: 20px;
+            border: none;
+            box-shadow: 2px 2px 5px 2px gray;
+            border-radius: 10px;
+        }
+
+        .baseF>select,
+        input {
+            width: 60%;
+            padding: 12px;
+            font-size: 18px;
+            border: none;
+            box-shadow: 2px 2px 5px 2px gray;
+            border-radius: 5px;
+            margin: 8px 0;
+        }
+
+        .baseF input[type="submit"] {
+            background-color: #28c284;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .baseF input[type="submit"]:hover {
+            background-color: #125037;
+            box-shadow: 2px 2px 10px 2px black;
+        }
+
+        .footer {
+            background: #0b3323;
+            color: white;
+            padding: 40px;
+            font-family: Arial;
+            border-top: 2px solid rgb(0, 0, 0);
+        }
+
+        .footer-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        .footer-container div {
+            flex: 1;
+            min-width: 220px;
+            margin: 20px;
+        }
+
+        .footer h2 {
+            color: #95d5b2;
+        }
+
+        .footer h3 {
+            margin-bottom: 10px;
+        }
+
+        .footer-links ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .footer-links li {
+            margin: 8px 0;
+        }
+
+        .footer-links a {
+            color: white;
+            text-decoration: none;
+        }
+
+        .footer-links a:hover {
+            color: #95d5b2;
+        }
+
+        .footer-newsletter input {
+            padding: 10px;
+            width: 70%;
+            border: none;
+            border-radius: 4px;
+        }
+
+        .footer-newsletter button {
+            padding: 10px 15px;
+            background: #2d6a4f;
+            border: none;
+            color: white;
+            cursor: pointer;
+            border-radius: 4px;
+        }
+
+        .footer-newsletter button:hover {
+            background: #40916c;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255, 255, 255, 0.2);
+            margin-top: 30px;
+            padding-top: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .social-icons a {
+            margin: 0 8px;
+            font-size: 20px;
+            text-decoration: none;
+            color: white;
+        }
+
+        .social-icons a:hover {
+            color: #95d5b2;
+        }
+
+        /* SIRF MOBILE KE LIYE - DESKTOP BILKUL SAME */
+        @media only screen and (max-width: 768px) {
+            .nav1 { font-size: 14px; width: auto; }
+            .nav1 p { display: none; }
+            .nav2 { width: auto; gap: 15px; }
+
+            .hamburger { display: block; }
+
+            .bar2 {
+                position: fixed;
+                top: 12vh;
+                left: -100%;
+                width: 100%;
+                height: 88vh;
+                background: white;
+                flex-direction: column;
+                justify-content: flex-start;
+                padding-top: 30px;
+                transition: 0.4s ease;
+                box-shadow: 2px 0 15px rgba(0,0,0,0.2);
+                z-index: 999;
+            }
+
+            .bar2.active { left: 0; }
+            .bar2 a { width: 90%; margin: 5px 0; }
+            #nav { width: 100%; height: 50px; }
+
+            .headerimg {
+                flex-direction: column;
+                height: auto;
+                padding: 20px;
+                text-align: center;
+                gap: 10px;
+            }
+
+            .container {
+                flex-direction: column;
+                height: auto;
+                padding: 40px 0;
+                gap: 30px;
+            }
+
+            .box {
+                width: 90%;
+                height: auto;
+                padding: 30px 0;
+            }
+
+            .form {
+                height: auto;
+                padding: 40px 0;
+            }
+
+            .baseF {
+                width: 90%;
+                height: auto;
+                padding: 30px 15px;
+            }
+
+            .baseF>select, input {
+                width: 90% !important;
+            }
+
+            .footer-bottom {
+                flex-direction: column;
+                text-align: center;
+                gap: 15px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="nav">
+        <div class="nav1">
+            <i class="fa-solid fa-phone"></i> &nbsp;&nbsp;
+            <p>(+91) 9676478756</p> &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+            <i class="fa-solid fa-envelope"></i>&nbsp;&nbsp;&nbsp;
+            <p>infosolor@gmail.com</p>
+        </div>
+        <div class="nav2">
+            <i class="fa-brands fa-instagram"></i>
+            <i class="fa-brands fa-facebook"></i>
+            <i class="fa-brands fa-snapchat"></i>
+            <i class="fa-brands fa-google"></i>
+        </div>
+    </div>
+    <div class="navbar">
+        <div class="bar1"><img src="" alt=""></div>
+        <button class="hamburger" id="hamburger"><i class="fa-solid fa-bars"></i></button>
+        <div class="bar2" id="bar2">
+            <a href="natureweb.html"><select name="" id="nav">
+                    <option value="">HOME</option>
+                </select></a>
+            <a href="natureservices.html"><select name="" id="nav">
+                    <option value="">SERVICES</option>
+                </select></a>
+            <a href="natureaboutus.html">
+                <select name="" id="nav">
+                    <option value="">ABOUT US</option>
+                </select></a>
+            <a href="naturecontacts.html">
+                <select name="" id="nav">
+                    <option value="">CONTACTS</option>
+                </select></a>
+            <a href="">
+                <select name="" id="nav">
+                    <option value="">INFO</option>
+                </select></a>
+        </div>
+    </div>
+    <div class="headerimg">
+        <h1>CONTACTS</h1>
+        <p>HOME >> CONTACTS</p>
+    </div>
+    <div class="container">
+        <div class="box"> <br> <br>
+            <i class="fa-solid fa-folder-open"></i> <br> <br> <br>
+            <h4>Find us</h4> <br>
+            <p>7825 Allison Way, Arvada, <br>
+                CO 80005, USA</p>
+        </div>
+        <div class="box"> <br> <br>
+            <i class="fa-solid fa-phone"></i> <br> <br> <br>
+            <h4>Call us today</h4> <br>
+            <p>Local: +555-123-4567 <br>
+                Mobile: +(528) 456-7592</p>
+        </div>
+        <div class="box"> <br> <br>
+            <i class="fa-solid fa-envelope"></i> <br> <br> <br>
+            <h4>Email us now</h4> <br>
+            <p>contact@yourwebsite.com <br>
+                info@yourwebsite.com</p>
+        </div>
+    </div>
+
+    <div class="form">
+        <div class="baseF">
+            <h2>Get in touch</h2> <br>
+            <form action="action_page.php" name="myForm" onsubmit="return validateForm()" method="post">
+                <input type="text" name="name" placeholder="Name" style="width: 28%;"> &nbsp; &nbsp; &nbsp;
+                <input type="email" name="email" placeholder="Email" style="width: 28%;"><br> <br>
+                <input type="tel" name="phone" placeholder="Phone"> <br> <br>
+                <input type="text" name="subject" placeholder="Subject"> <br> <br>
+                <input type="text" name="message" placeholder="Message"> <br> <br>
+                <select name="country" id="">
+                    <option value="-1" selected>[Choose Country]</option>
+                    <option value="USA">USA</option>
+                    <option value="UK">UK</option>
+                    <option value="INDIA">INDIA</option>
+                </select> <br> <br>
+                <input type="submit" value="Submit">
+            </form>
+        </div>
+    </div>
+    <script>
+        function validateForm() {
+            let name = document.forms["myForm"]["name"].value;
+            let email = document.forms["myForm"]["email"].value;
+            let phone = document.forms["myForm"]["phone"].value;
+            let subject = document.forms["myForm"]["subject"].value;
+            let message = document.forms["myForm"]["message"].value;
+            let country = document.forms["myForm"]["country"].value;
+            
+            if (name == "") {
+                alert("Name must be filled out");
+                return false;
+            }
+            if (email == "") {
+                alert("Email must be filled out");
+                return false;
+            }
+            if (phone == "") {
+                alert("Phone Number must be filled out");
+                return false;
+            }
+            if (subject == "") {
+                alert("Subject must be filled out");
+                return false;
+            }
+            if (message == "") {
+                alert("Message must be filled out");
+                return false;
+            }
+            if (country == "-1") {
+                alert("Please provide your country!");
+                return false;
+            }
+            return true;
+        }
+    </script>
+
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-about">
+                <h2>Green Sphere</h2> <br>
+                <p>
+                    Nature World is dedicated to protecting our planet, promoting sustainability,
+                    and inspiring people to explore the beauty of nature.
+                </p>
+            </div>
+            <div class="footer-links">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="#">Home</a></li>
+                    <li><a href="#">About</a></li>
+                    <li><a href="#">Gallery</a></li>
+                    <li><a href="#">Team</a></li>
+                    <li><a href="#">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-contact">
+                <h3>Contact</h3>
+                <p>Email: info@natureworld.com</p>
+                <p>Phone: +91 98765 43210</p>
+                <p>Location: India</p>
+            </div>
+            <div class="footer-newsletter">
+                <h3>Subscribe</h3>
+                <p>Get nature updates and eco tips.</p> <br>
+                <input type="email" placeholder="Enter your email" id="email"> <br> <br><br>
+                <button onclick="subscribe()">Subscribe</button>
+                <p id="message"></p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© <span id="year"></span> Green Sphere.in All rights reserved.</p>
+            <div class="social-icons">
+                <a href="#">🌿</a>
+                <a href="#">🌍</a>
+                <a href="#">🐦</a>
+                <a href="#">📷</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Hamburger Menu
+        const hamburger = document.getElementById('hamburger');
+        const bar2 = document.getElementById('bar2');
+        hamburger.addEventListener('click', () => {
+            bar2.classList.toggle('active');
+            hamburger.innerHTML = bar2.classList.contains('active')? '<i class="fa-solid fa-xmark"></i>' : '<i class="fa-solid fa-bars"></i>';
+        });
+
+        // dynamic year
+        document.getElementById("year").textContent = new Date().getFullYear();
+
+        function subscribe() {
+            let email = document.getElementById("email").value;
+            let message = document.getElementById("message");
+            if (email === "") {
+                message.innerHTML = "Please enter your email";
+                message.style.color = "yellow";
+            } else {
+                message.innerHTML = "Thank you for subscribing!";
+                message.style.color = "lightgreen";
+                document.getElementById("email").value = "";
+            }
+        }
+    </script>
+    <div class="nav" style="background-color: #123f2d; border-top: 2px solid gray;">
+        <div class="nav1">
+            <i class="fa-solid fa-phone"></i> &nbsp;&nbsp;
+            <p>(+91) 9676478756</p> &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+            <i class="fa-solid fa-envelope"></i>&nbsp;&nbsp;&nbsp;
+            <p>infosolor@gmail.com</p>
+        </div>
+        <div class="nav2">
+            <i class="fa-brands fa-instagram"></i>
+            <i class="fa-brands fa-facebook"></i>
+            <i class="fa-brands fa-snapchat"></i>
+            <i class="fa-brands fa-google"></i>
+        </div>
+    </div>
+</body>
+
+</html>
